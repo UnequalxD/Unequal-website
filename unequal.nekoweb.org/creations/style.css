@@ -1,0 +1,61 @@
+@keyframes rainbow {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+
+    100% {
+        filter: hue-rotate(359deg);
+    }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;   
+    image-rendering: pixelated;
+    animation: rainbow 10s linear infinite;
+}
+
+body{
+    font-family: ms gothic;
+    font-size: 16px;
+}
+
+#mainDiv{
+    border: solid black 1px;
+    background-color: white;
+    max-width: 800px;
+    min-width: 8cap;
+    min-height: 900px;
+    max-height: 900px;
+	width: 100%;
+	height: 100%;
+	position: relative;
+	margin: 0 auto;
+    display:grid;
+    grid-template-rows: max-content;
+}
+
+#header{
+    height: 200px;
+    border-bottom: solid black 1px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+#header img{
+    height: 200px;
+}
+
+#content{
+    width: 100%;
+    height: 100%;
+}
+
+#categories{
+    width: 256px;
+    border-right: solid black 1px;
+    height: 100%;
+}
