@@ -83,14 +83,29 @@ let h = Math.floor(window.innerHeight / renderScale);
 canvas.width = w;
 canvas.height = h;
 
-let scrollX = 0
+let scrollX = 0;
 const imageData = ctx.createImageData(w, h);
 const data = imageData.data;
+
+var mouseX = 0;
+var mouseY = 0;
+
+document.addEventListener('mousemove', function(event) {
+    mouseX = event.clientX; // Horizontal coordinate
+    mouseY = event.clientY; // Vertical coordinate
+});
+
 
 function drawNoise() {
     for (let y = 0; y < h; y++) {
         for (let x = 0; x < w ; x++) {
-            let value = perlin3(x * 0.005 * renderScale, y * 0.005 * renderScale, scrollX);
+
+            let screenPosX = x * renderScale;
+            let screenPosY = y * renderScale;
+
+            let delta = Math.min(Math.sqrt((screenPosX-mouseX)**2 + (screenPosY-mouseY)**2), 150)
+
+            let value = perlin3(x * 0.005 * renderScale, y * 0.005 * renderScale, scrollX ) - 100/(delta+200);
             let colorSmooth = Math.floor((value + 1) * 0.5 * 255);
             let color = (Math.floor(colorSmooth/255 * 15)/15)*255;
             if (colorSmooth - color < 2)
