@@ -105,10 +105,9 @@ function drawNoise() {
 
             let delta = Math.min(Math.sqrt((screenPosX-mouseX)**2 + (screenPosY-mouseY)**2), 150)
 
-            let value = perlin3(x * 0.005 * renderScale, y * 0.005 * renderScale, scrollX ) - 100/(delta+200);
-            let colorSmooth = Math.floor((value + 1) * 0.5 * 255);
-            let color = (Math.floor(colorSmooth/255 * 15)/15)*255;
-            if (colorSmooth - color < 2)
+            let value = perlin3(x * 0.005 * renderScale, y * 0.005 * renderScale, scrollX ) - 100/(delta+200)+0.01;
+            let Color = Math.floor((value + 1) * 0.5 * 255);
+            if (Color % 16 < 1.2)
             for (let dy = 0; dy < renderScale; dy++) {
                 for (let dx = 0; dx < renderScale; dx++) {
                     let px = x + dx;
@@ -118,7 +117,7 @@ function drawNoise() {
                         data[idx + 0] = 0;
                         data[idx + 1] = 0;
                         data[idx + 2] = 200;
-                        data[idx + 3] = color/2;
+                        data[idx + 3] = Color/2;
                     }
                 }
             }
