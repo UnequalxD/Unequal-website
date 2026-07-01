@@ -1,0 +1,192 @@
+/* ---------- layout ---------- */
+
+.creations-contain {
+    flex-direction: column;
+}
+
+.blog {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-intro .content p {
+    margin: 0;
+}
+
+/* ---------- scrollable post list ---------- */
+
+.blog-list-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.blog-scroll {
+    max-height: 620px;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background-color: white;
+}
+
+.loading-text {
+    margin: 0;
+    color: #555;
+}
+
+.post-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid black;
+    background-color: white;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.post-card:hover,
+.post-card:focus {
+    background-color: rgb(188, 222, 255);
+    outline: none;
+}
+
+.post-thumb {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border: 1px solid black;
+    background-color: lightgray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.post-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+.post-thumb-empty {
+    font-size: 10px;
+    text-align: center;
+    color: #555;
+}
+
+.post-card-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.post-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.post-card-date {
+    font-size: 11px;
+    color: #555;
+}
+
+/* ---------- expanded post overlay ---------- */
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay.open {
+    display: flex;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+.post-modal {
+    background-color: white;
+    border: 1px solid black;
+    width: 90%;
+    max-width: 650px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-modal-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid black;
+    padding: 2px 6px;
+    background-color: lightgray;
+}
+
+.post-modal-header h2 {
+    margin: 0;
+    padding: 2px 0;
+    font-size: 16px;
+}
+
+#modalClose {
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+#modalClose:hover {
+    color: #555;
+}
+
+.post-modal-body {
+    padding: 8px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+.post-date {
+    font-size: 11px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.post-images {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.post-images img {
+    width: 100%;
+    border: 1px solid black;
+    image-rendering: pixelated;
+}
+
+.post-text {
+    line-height: 1.4;
+}
+
+/* ---------- current nav link ---------- */
+
+.navbar a.current {
+    background-color: lightgray;
+}

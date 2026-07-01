@@ -1,0 +1,143 @@
+.maindiv{
+    display:flex;
+    flex-direction:column;
+}
+
+#content-div{
+    flex-basis: 100%;
+    display:flex;
+    flex-direction: column;
+    padding:6px;
+    justify-content: flex-start;
+    gap:6px;
+    min-height:0;
+}
+
+#description{
+    border: 1px solid black;
+}
+#description p{
+    margin-left:6px;
+}
+
+#posts{
+    height: 100%;
+    border: 1px solid black;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding:6px;
+    gap: 6px;
+}
+
+.post-card{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid black;
+    background-color: white;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.post-card:hover, .post-card:focus{
+    background-color: rgb(200, 234, 255);
+}
+
+.post-thumb{
+    width: 64px;
+    height: 64px;
+    border: 1px solid black;
+    background-color: lightgray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.post-thumb img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+.post-content{
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.post-title {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color:black;
+}
+
+.post-date {
+    font-size: 11px;
+    color: #555;
+}
+
+/* post ui */
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+.overlay.open{
+    display:flex;
+}
+
+.post-ui{
+    width: 650px;
+    background-color: white;
+    border: 1px solid black;
+    display:flex;
+    flex-direction: column;
+}
+
+.post-ui-header {
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(226, 226, 226);
+    border-bottom: 1px solid black;
+}
+
+#uiTitle, #uiClose{
+    font-size:15px;
+    padding-left: 6px;
+    padding-right:6px;
+}
+#uiClose:hover{
+    cursor: pointer;
+}
+
+.post-ui-body{
+    height: 600px;
+}
+
+.post-ui-body{
+    display:flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    margin:6px;
+}
+
+.post-ui-body img{
+    border:1px solid black;
+    align-self:center;
+}

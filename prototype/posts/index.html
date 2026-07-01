@@ -1,0 +1,57 @@
+<html>
+<head>
+    <title>unequal website :3c - creations</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./creations.css">
+</head>
+
+<body>
+<canvas id="noiseCanvas"></canvas>
+<script src="../perlin.js"></script>
+
+<div class="maindiv">
+    <div class="header"><img src="../Assets/title.png"></div>
+    <div class="thingies">
+        <div class="marquee"><marquee><span>remember to CTRL+SHIFT+R!!!</span></marquee></div>
+        <div class="stuff"><span>unequal's website</span></div>
+    </div>
+    <div class="navbar">
+        <a class="" href="../index.html">home</a>
+        <a class="current" href="./index.html">creations</a>
+        <a class="disabled" href="../me/index.html">me</a>
+        <a class="disabled" href="../images/index.html">images</a>
+        <a class="disabled" href="../games/index.html" id="lastone">games</a>
+    </div>
+
+    <div class="main-contain creations-contain">
+        <div class="blog">
+            <section class="blog-intro">
+                <h2>creations</h2>
+                <div class="content">
+                    <p>art and stuff i've made. click a post to see more :3</p>
+                </div>
+            </section>
+
+            <section class="blog-list-section">
+                <div class="content blog-scroll" id="blogList">
+                    <p class="loading-text">loading posts...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="postOverlay">
+    <div class="post-modal">
+        <div class="post-modal-header">
+            <h2 id="modalTitle">title</h2>
+            <span id="modalClose">[close]</span>
+        </div>
+        <div class="post-modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<script src="./posts.js"></script>
+<script src="./blog.js"></script>
+</body>
+</html>

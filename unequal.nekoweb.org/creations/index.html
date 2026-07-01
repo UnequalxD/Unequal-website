@@ -1,18 +1,48 @@
-<!DOCTYPE html>
+<html>
 <head>
-    <link rel="stylesheet" href="./style.css">
+    <title>unequal website :3c</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./creations.css">
 </head>
+
 <body>
 <canvas id="noiseCanvas"></canvas>
 <script src="../perlin.js"></script>
 
-<div id="mainDiv">
-    <div id="header">
-        <img src="../Assets/nerd_cat.png">
-        <div>
-        <h1>coming soon...</h1>
-        <a href="../index.html">go back home...</a>
+<div class="maindiv">
+    <div class="header"><img src="../Assets/title.png"></div>
+    <div class="thingies">
+        <div class="marquee"><marquee><span>remember to CTRL+SHIFT+R!!!</span></marquee></div>
+        <div class="stuff"><span>unequal's website</span></div>
+    </div>
+    <div class="navbar">
+        <a class="" href="../index.html">home</a>
+        <a class="disabled" href="./creations/index.html">creations</a>
+        <a class="disabled" href="./me/index.html">me</a>
+        <a class="disabled" href="./images/index.html">images</a>
+        <a class="disabled" href="./games/index.html" id="lastone">games</a>
+    </div>
+    <div id="content-div">
+        <div id="description">
+            <p>stuff that i've felt like sharing. feel free to check it out.</p>
+        </div>
+        <div id="posts">
+            <p>loading posts...</p>
         </div>
     </div>
 </div>
+
+<div class="overlay" id="postOverlay">
+    <div class="post-ui">
+        <div class="post-ui-header">
+            <h2 id="uiTitle">title</h2>
+            <span id="uiClose">[close]</span>
+        </div>
+        <div class="post-ui-body" id="uiBody"></div>
+    </div>
+</div>
+
+<script src="./posts.js"></script>
+<script src="./blog.js"></script>
 </body>
+</html>
